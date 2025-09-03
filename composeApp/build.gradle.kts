@@ -52,6 +52,8 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+
+            // FEEDBACK: Can lead to problems once you add a desktop target
             api(libs.moko.permissions)
             api(libs.moko.permissions.compose)
             implementation(libs.navigation.compose)

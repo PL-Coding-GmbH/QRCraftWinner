@@ -43,6 +43,8 @@ fun QRTypeButton(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // FEEDBACK: Any reason for relying on SVGs here which relies on Coil's extra parser?
+            // This could've also used CMP's resources.
             AsyncImage(
                 model = Res.getUri(qrContentType.toSvgResource()),
                 contentDescription = null,

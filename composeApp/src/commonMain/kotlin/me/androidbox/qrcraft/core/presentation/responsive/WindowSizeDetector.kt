@@ -5,6 +5,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 
+// FEEDBACK: If you don't have many "special" rules on specific device
+// configurations, window size classes are intended to be worked with directly.
+// Problems of this approach:
+// - Not very reliable and gives you false results (e.g. mobile landscape could be categorized
+// as tablet which is incorrect)
 @Composable
 fun getDeviceType(): WindowSizeClass {
     val density = LocalDensity.current

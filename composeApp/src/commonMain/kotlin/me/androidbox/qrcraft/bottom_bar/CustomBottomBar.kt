@@ -24,6 +24,12 @@ import coil3.compose.AsyncImage
 import me.androidbox.ui.LinkBG
 import qrcraft.composeapp.generated.resources.Res
 
+// FEEDBACK: Personally not a friend of naming this starting with "Custom"
+// -> Every Composable created in this project is custom
+// Suggestion: FloatingBottomBar
+
+// FEEDBACK: This is technically a design system component, but coupled to project
+// requirements
 @Composable
 fun CustomBottomBar(
     onHistoryClick: () -> Unit,

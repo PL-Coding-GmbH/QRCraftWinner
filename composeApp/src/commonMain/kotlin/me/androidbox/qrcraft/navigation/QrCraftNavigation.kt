@@ -1,5 +1,6 @@
 package me.androidbox.qrcraft.navigation
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
@@ -33,6 +34,10 @@ fun NavGraphBuilder.qrCraftNavigation(
         composable<QrCraftNavigation.Scan> {
 
             val factory = rememberPermissionsControllerFactory()
+
+            // FEEDBACK: It seems like this could cause a memory leak. The docs
+            // create the controller directly in the ViewModel's constructor
+            // which is an important nuance
             val permissionController = remember(factory) {
                 factory.createPermissionsController()
             }

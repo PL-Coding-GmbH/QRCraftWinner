@@ -46,11 +46,12 @@ fun QRContentLayout(
     onCopyClicked: () -> Unit,
     onLinkClicked: (url: String) -> Unit
 ) {
-
+    // FEEDBACK: Box can be removed, doesn't seem to add anything
     Box(
         modifier = Modifier.fillMaxWidth(),
         contentAlignment = Alignment.TopCenter
     ) {
+        // FEEDBACK: Careful with passing the modifier to a Composable that is not the root
         Column(
             modifier = modifier
                 .padding(top = 100.dp)

@@ -33,6 +33,8 @@ fun ScanningSurfaceRoundedCorners(
     lineStrokeWidth: Dp = 5.dp,
     lineExtensionLength: Dp = 15.dp, // How long the straight part extends from the arc
 ) {
+    // FEEDBACK: Those two composables can be nested in one with wrapContentSize()
+    // Alternatively, the content lambda could extend BoxScope for free utility
     Surface(
         modifier = modifier,
     ) {

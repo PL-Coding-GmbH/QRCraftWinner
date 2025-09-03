@@ -63,6 +63,7 @@ fun ScanningScreen(
         mutableStateOf<CameraController?>(null)
     }
 
+    // FEEDBACK: Doesn't seem clear to me why these states are separate from the ViewModel
     var shouldShowSystemPermissionsDialog by remember {
         mutableStateOf(false)
     }
@@ -94,13 +95,19 @@ fun ScanningScreen(
             }
     }
 
+    // FEEDBACK: Careful, this is a side-effect
     if (shouldShowSystemPermissionsDialog) {
         onProvidePermission()
     }
 
+    // FEEDBACK: Heavy side-effect as well
     showQrCraftPermissionDialog = when (permissionState) {
         PermissionState.Granted -> {
             coroutineScope.launch {
+                // FEEDBACK: Feels a bit heavy to use local prefs to decide whether a Snackbar
+                // should show. Could it make sense to just work with a ViewModel + Channel combo?
+                // Ths code is also misplaced in the UI, since it not only gets coupled to DataStore
+                // but also data-related implementation details
                 val hasShown =
                     prefDataStore.data.firstOrNull()?.get(booleanPreferencesKey("snackbar")) == true
 
